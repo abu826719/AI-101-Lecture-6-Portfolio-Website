@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Muhammad Abubakar — SME automation builder creating Hermes, an AI-native company model where governed AI workers execute Accounts, Export, HR, Inventory and Production workflows across ERP and non-ERP environments." />
+<meta name="author" content="Muhammad Abubakar" />
+<title>Muhammad Abubakar — Hermes AI-Native SME Automation Portfolio</title>
+<style>
+  :root{
+    --bg:#f5f5f1;
+    --surface:#ffffff;
+    --surface-2:#ededE8;
+    --ink:#111312;
+    --ink-2:#252826;
+    --muted:#646b66;
+    --line:#d7d9d2;
+    --line-strong:#a9aea6;
+    --accent:#21463f;
+    --accent-2:#6e5335;
+    --accent-soft:#e7ece8;
+    --dark:#101412;
+    --radius:18px;
+    --shadow:0 24px 70px rgba(16,20,18,.10);
+    --sans:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --mono:"SF Mono", "Cascadia Code", "IBM Plex Mono", Consolas, monospace;
+    --serif:"Source Serif 4", Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;}
+  .container{width:min(1180px, calc(100% - 40px));margin:0 auto;}
+  .skip{position:absolute;left:-999px;top:10px;background:var(--ink);color:#fff;padding:.65rem 1rem;border-radius:999px;z-index:99;}
+  .skip:focus{left:16px;}
+  .nav{position:sticky;top:0;z-index:50;background:rgba(245,245,241,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);}
+  .nav-inner{height:72px;display:flex;justify-content:space-between;align-items:center;gap:1rem;}
+  .brand{display:flex;align-items:center;gap:.75rem;text-decoration:none;min-width:220px;}
+  .mark{width:40px;height:40px;border-radius:12px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;letter-spacing:-.05em;}
+  .brand span{display:block;line-height:1.1;}
+  .brand strong{font-size:.96rem;letter-spacing:-.02em;}
+  .brand small{font-family:var(--mono);font-size:.66rem;color:var(--muted);letter-spacing:.09em;text-transform:uppercase;}
+  .links{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:flex-end;}
+  .links a{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--muted);}
+  .links a:hover{color:var(--ink);}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.78rem 1.08rem;border-radius:999px;text-decoration:none;font-weight:760;border:1px solid var(--line-strong);background:transparent;transition:transform .16s ease, border-color .16s ease, background .16s ease;}
+  .btn:hover{transform:translateY(-1px);border-color:var(--ink);background:#fff;}
+  .btn-primary{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 12px 26px rgba(16,19,18,.16);}
+  .btn-primary:hover{background:var(--accent);border-color:var(--accent);}
+  .btn-small{padding:.58rem .82rem;font-size:.86rem;}
+  .hero{padding:86px 0 54px;border-bottom:1px solid var(--line);}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) 390px;gap:54px;align-items:start;}
+  .eyebrow{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.13em;color:var(--accent-2);margin:0 0 1rem;}
+  h1{font-family:var(--serif);font-size:clamp(3.1rem,7.8vw,7rem);line-height:.9;letter-spacing:-.06em;margin:0 0 1.25rem;}
+  .headline{font-size:clamp(1.23rem,2.25vw,1.7rem);line-height:1.35;max-width:860px;color:var(--ink-2);margin:0 0 1.05rem;font-weight:650;letter-spacing:-.025em;}
+  .intro{font-size:1.05rem;max-width:790px;color:var(--muted);margin:0 0 1rem;}
+  .hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;margin:1.65rem 0 0;}
+  .signal-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2rem;max-width:870px;}
+  .signal{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:1rem;}
+  .signal b{display:block;font-family:var(--mono);font-size:1.28rem;color:var(--accent);line-height:1.1;}
+  .signal span{display:block;color:var(--muted);font-size:.77rem;text-transform:uppercase;letter-spacing:.06em;margin-top:.35rem;}
+  .snapshot{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow);}
+  .snapshot-header{display:flex;align-items:center;justify-content:space-between;gap:.7rem;border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:1rem;}
+  .status{display:inline-flex;align-items:center;gap:.45rem;font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:block;}
+  .snapshot h2{font-family:var(--serif);font-size:1.6rem;line-height:1.15;margin:.2rem 0 .6rem;letter-spacing:-.035em;}
+  .snapshot p{color:var(--muted);font-size:.95rem;margin:.55rem 0;}
+  .mini-list{display:grid;gap:.65rem;margin-top:1rem;}
+  .mini-item{display:flex;gap:.65rem;align-items:flex-start;border-top:1px solid var(--line);padding-top:.75rem;}
+  .mini-item b{font-size:.88rem;min-width:88px;}
+  .mini-item span{font-size:.88rem;color:var(--muted);}
+  section{padding:72px 0;border-bottom:1px solid var(--line);}
+  .section-head{display:grid;grid-template-columns:310px 1fr;gap:44px;align-items:start;margin-bottom:32px;}
+  .section-head h2{font-family:var(--serif);font-size:clamp(2rem,4vw,3.2rem);line-height:1;letter-spacing:-.055em;margin:0;}
+  .section-head p{margin:.25rem 0 0;color:var(--muted);max-width:760px;font-size:1.02rem;}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem;box-shadow:0 10px 35px rgba(17,19,18,.04);}
+  .card h3{margin:0 0 .6rem;font-size:1.05rem;letter-spacing:-.025em;}
+  .card p{margin:.5rem 0;color:var(--muted);font-size:.96rem;}
+  .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;}
+  .tags span{font-family:var(--mono);font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line-strong);border-radius:999px;padding:.28rem .55rem;color:var(--muted);background:#fff;}
+  .diagram-wrap{background:var(--dark);color:#fff;border-radius:26px;padding:1.2rem;box-shadow:var(--shadow);}
+  .diagram-title{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid rgba(255,255,255,.14);padding:.35rem .35rem 1rem;margin-bottom:1.1rem;}
+  .diagram-title h3{margin:0;font-size:1.05rem;letter-spacing:-.02em;}
+  .diagram-title span{font-family:var(--mono);font-size:.68rem;color:rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:.08em;}
+  .flow{display:grid;grid-template-columns:1fr 42px 1.1fr 42px 1.1fr 42px 1.25fr;align-items:stretch;gap:.6rem;}
+  .flow-node{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:1rem;min-height:144px;}
+  .flow-node strong{display:block;font-size:.96rem;margin-bottom:.35rem;}
+  .flow-node p{margin:0;color:rgba(255,255,255,.70);font-size:.84rem;line-height:1.55;}
+  .arrow{display:grid;place-items:center;color:rgba(255,255,255,.45);font-size:1.7rem;}
+  .worker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:.9rem;}
+  .worker{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.9rem;}
+  .worker b{display:block;font-size:.9rem;margin-bottom:.35rem;}
+  .worker span{display:block;color:rgba(255,255,255,.65);font-size:.78rem;line-height:1.45;}
+  .module-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;}
+  .module{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.45rem;position:relative;overflow:hidden;grid-column:span 3;}
+  .module.featured-module{grid-column:span 6;}
+  .module:before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--accent);opacity:.85;}
+  .module small{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);}
+  .module h3{font-size:1.22rem;letter-spacing:-.03em;margin:.45rem 0 .55rem;}
+  .module ul{margin:.8rem 0 0;padding-left:1.05rem;color:var(--muted);font-size:.95rem;}
+  .module li{margin:.35rem 0;}
+  .case{display:grid;grid-template-columns:290px 1fr;gap:1rem;border-top:1px solid var(--line);padding:1.5rem 0;}
+  .case:first-child{border-top:none;padding-top:0;}
+  .case-kicker{font-family:var(--mono);font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-2);}
+  .case h3{margin:.35rem 0 .3rem;font-size:1.25rem;letter-spacing:-.03em;}
+  .case p{margin:.4rem 0;color:var(--muted);}
+  .proof-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .proof{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.2rem;}
+  .proof b{display:block;font-size:1.1rem;letter-spacing:-.03em;}
+  .proof p{margin:.5rem 0 0;color:var(--muted);font-size:.92rem;}
+  .contact{background:var(--dark);color:#fff;border-bottom:none;}
+  .contact .section-head h2,.contact .section-head p{color:#fff;}
+  .contact .section-head p{color:rgba(255,255,255,.68);}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .contact-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:1.1rem;text-decoration:none;}
+  .contact-card small{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.52);}
+  .contact-card b{display:block;margin:.25rem 0 0;font-size:1rem;word-break:break-word;}
+  footer{padding:24px 0;background:var(--dark);color:rgba(255,255,255,.48);font-family:var(--mono);font-size:.72rem;border-top:1px solid rgba(255,255,255,.1);}
+  @media (max-width:980px){.hero-grid,.section-head,.case,.contact-grid{grid-template-columns:1fr}.signal-row{grid-template-columns:repeat(2,1fr)}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);padding:.2rem}.worker-grid,.module-grid,.proof-grid,.two-col{grid-template-columns:1fr 1fr}.module,.module.featured-module{grid-column:auto}.snapshot{max-width:620px}}
+  @media (max-width:650px){.container{width:min(100% - 28px,1180px)}.nav-inner{height:auto;padding:1rem 0;align-items:flex-start}.links{gap:.65rem}.links .btn-small{display:none}.hero{padding:58px 0 38px}section{padding:52px 0}.signal-row,.worker-grid,.module-grid,.proof-grid,.two-col{grid-template-columns:1fr}h1{font-size:3.35rem}.flow-node{min-height:auto}}
+
+
+  /* ---------- Interactive Hermes architecture diagram v6 ---------- */
+  .diagram-wrap.interactive-architecture{background:linear-gradient(135deg,#0c1110 0%,#121917 55%,#0d1312 100%);color:#fff;border-radius:28px;padding:1.1rem;box-shadow:0 30px 90px rgba(12,17,16,.22);border:1px solid rgba(255,255,255,.10);}
+  .diagram-help{display:flex;align-items:center;gap:.55rem;color:rgba(255,255,255,.66);font-size:.86rem;margin:.2rem .25rem 1rem;}
+  .diagram-help:before{content:"i";width:20px;height:20px;border:1px solid rgba(255,255,255,.34);border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:.72rem;color:rgba(255,255,255,.76);}
+  .arch-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:1rem;align-items:stretch;}
+  .arch-map{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.10);border-radius:22px;padding:1.05rem;overflow:hidden;}
+  .arch-row{display:flex;align-items:center;justify-content:center;gap:.75rem;margin:.7rem 0;position:relative;}
+  .arch-row.split{justify-content:center;gap:1rem;flex-wrap:wrap;}
+  .arch-row.modules{display:grid;grid-template-columns:repeat(5,1fr);gap:.7rem;margin-top:1rem;}
+  .arch-node{appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.055);color:#fff;border-radius:18px;padding:.9rem 1rem;text-align:left;cursor:pointer;min-height:76px;transition:transform .16s ease,border-color .16s ease,background .16s ease,box-shadow .16s ease;position:relative;width:100%;font-family:var(--sans);}
+  .arch-node:hover,.arch-node:focus-visible{transform:translateY(-2px);border-color:rgba(255,255,255,.42);background:rgba(255,255,255,.09);outline:none;box-shadow:0 18px 42px rgba(0,0,0,.20);}
+  .arch-node.active{border-color:#93b7ff;background:rgba(60,103,176,.20);box-shadow:0 0 0 3px rgba(147,183,255,.12),0 18px 42px rgba(0,0,0,.22);}
+  .arch-node .node-top{display:flex;align-items:center;gap:.65rem;}
+  .arch-node .icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.10);font-size:1.05rem;flex:0 0 auto;}
+  .arch-node strong{display:block;font-size:.96rem;line-height:1.15;letter-spacing:-.025em;}
+  .arch-node span{display:block;color:rgba(255,255,255,.62);font-size:.75rem;line-height:1.35;margin-top:.18rem;}
+  .node-principal{max-width:360px;}
+  .node-hermes{max-width:620px;min-height:90px;background:linear-gradient(135deg,rgba(91,67,168,.33),rgba(255,255,255,.055));border-color:rgba(154,124,255,.58);}
+  .node-core{max-width:270px;}
+  .node-core.governance{border-color:rgba(105,202,155,.46);}
+  .node-core.memory{border-color:rgba(255,209,127,.42);}
+  .node-core.record{border-color:rgba(125,218,255,.42);}
+  .node-module{min-height:158px;padding:.85rem;}
+  .node-module:after{content:"View";position:absolute;right:.75rem;bottom:.6rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.44);}
+  .node-module.accounts{border-color:rgba(83,157,255,.50);}
+  .node-module.export{border-color:rgba(33,221,205,.45);}
+  .node-module.hr{border-color:rgba(184,143,255,.50);}
+  .node-module.inventory{border-color:rgba(245,184,79,.50);}
+  .node-module.production{border-color:rgba(88,217,129,.50);}
+  .node-module ul{margin:.65rem 0 1.1rem;padding-left:1.05rem;color:rgba(255,255,255,.68);font-size:.72rem;line-height:1.45;}
+  .arch-down{height:24px;width:2px;background:linear-gradient(to bottom,rgba(255,255,255,.15),rgba(255,255,255,.55));margin:.15rem auto;position:relative;}
+  .arch-down:after{content:"";position:absolute;left:50%;bottom:-1px;width:8px;height:8px;border-right:2px solid rgba(255,255,255,.55);border-bottom:2px solid rgba(255,255,255,.55);transform:translateX(-50%) rotate(45deg);}
+  .arch-connector-label{font-family:var(--mono);font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.44);text-align:center;margin:.4rem 0 -.2rem;}
+  .connector-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:.45rem;margin:1rem 0 .8rem;padding:.85rem;border:1px solid rgba(125,178,255,.28);border-radius:16px;background:rgba(47,104,177,.12);}
+  .connector-strip button{appearance:none;border:0;background:transparent;color:rgba(255,255,255,.78);font-family:var(--mono);font-size:.64rem;display:flex;align-items:center;justify-content:center;gap:.35rem;cursor:pointer;padding:.3rem;border-radius:9px;}
+  .connector-strip button:hover,.connector-strip button:focus-visible{background:rgba(255,255,255,.08);outline:none;}
+  .self-loop{border:1px solid rgba(255,98,112,.42);background:rgba(131,36,49,.22);border-radius:18px;padding:.85rem 1rem;text-align:center;}
+  .self-loop button{appearance:none;border:0;background:transparent;color:#fff;font:inherit;cursor:pointer;width:100%;}
+  .self-loop strong{display:block;letter-spacing:-.025em;}
+  .self-loop span{display:block;color:rgba(255,255,255,.62);font-size:.78rem;}
+  .arch-detail{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:1.2rem;min-height:100%;position:sticky;top:92px;}
+  .detail-kicker{font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#93b7ff;margin:0 0 .75rem;}
+  .arch-detail h3{font-family:var(--serif);font-size:1.65rem;line-height:1;margin:0 0 .75rem;letter-spacing:-.045em;}
+  .arch-detail p{color:rgba(255,255,255,.72);font-size:.94rem;margin:.65rem 0;}
+  .detail-list{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:.55rem;}
+  .detail-list li{display:flex;gap:.55rem;color:rgba(255,255,255,.75);font-size:.86rem;line-height:1.45;}
+  .detail-list li:before{content:"✓";color:#93b7ff;font-weight:800;}
+  .arch-outcomes{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-top:1rem;}
+  .arch-outcome{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.045);border-radius:16px;padding:.85rem;}
+  .arch-outcome b{display:block;font-size:.86rem;}
+  .arch-outcome span{display:block;color:rgba(255,255,255,.60);font-size:.76rem;line-height:1.45;margin-top:.2rem;}
+  @media (max-width:1050px){.arch-layout{grid-template-columns:1fr}.arch-detail{position:relative;top:auto}.arch-row.modules{grid-template-columns:repeat(2,1fr)}.connector-strip{grid-template-columns:repeat(3,1fr)}.arch-outcomes{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:650px){.diagram-wrap.interactive-architecture{padding:.8rem;border-radius:22px}.arch-map{padding:.75rem}.arch-row.split{display:grid;grid-template-columns:1fr}.arch-row.modules{grid-template-columns:1fr}.connector-strip,.arch-outcomes{grid-template-columns:1fr}.node-core,.node-hermes,.node-principal{max-width:none}.arch-node{min-height:auto}.node-module{min-height:auto}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="#top" aria-label="Muhammad Abubakar home">
+      <div class="mark">MA</div>
+      <span><strong>Muhammad Abubakar</strong><small>Hermes · SME Automation</small></span>
+    </a>
+    <div class="links" aria-label="Primary navigation">
+      <a href="#hermes">Hermes</a>
+      <a href="#modules">Modules</a>
+      <a href="#systems">Systems</a>
+      <a href="#proof">Proof</a>
+      <a href="#contact" class="btn btn-primary btn-small">Contact</a>
+    </div>
+  </div>
+</nav>
+<header id="top" class="hero">
+  <div class="container hero-grid">
+    <div>
+      <p class="eyebrow">Accounts · ERP · AI-native SME operations</p>
+      <h1>Muhammad Abubakar</h1>
+      <p class="headline">I build Hermes — an AI-native company model where governed AI workers execute real SME operations across Accounts, Export, HR, Inventory and Production.</p>
+      <p class="intro">My work is not limited to finance automation. The goal is a practical AI-native company for small and mid-sized businesses: humans define direction, rules and approvals; Hermes coordinates the work; AI workers execute repeatable business processes inside ERPs, spreadsheets, documents, email and local desktop systems.</p>
+      <p class="intro">I bring 9+ years of accounting, ERP implementation and manufacturing operations experience, then convert that domain knowledge into workers that post, reconcile, check, report and escalate with an audit trail.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:abu826719@gmail.com">Email Me</a>
+        <a class="btn" href="https://wa.me/923117403465">WhatsApp / Call</a>
+        <a class="btn" href="https://www.linkedin.com/in/m-abubakar-ar/">LinkedIn</a>
+      </div>
+      <div class="signal-row" aria-label="Profile highlights">
+        <div class="signal"><b>9+</b><span>Years Finance & ERP</span></div>
+        <div class="signal"><b>5</b><span>SME Modules</span></div>
+        <div class="signal"><b>ERP + Non‑ERP</b><span>Execution Scope</span></div>
+        <div class="signal"><b>HITL</b><span>Governed approvals</span></div>
+      </div>
+    </div>
+    <aside class="snapshot" aria-label="Current portfolio snapshot">
+      <div class="snapshot-header"><span class="status"><i></i> Building in public</span><span class="status">Sialkot, PK</span></div>
+      <h2>What I am building</h2>
+      <p>A real operating company where AI workers are grouped by department, follow business rules, use systems of record, and hand over exceptions to humans before risky actions.</p>
+      <div class="mini-list">
+        <div class="mini-item"><b>Core</b><span>Hermes as the coordinator, dispatcher and supervisor for workers.</span></div>
+        <div class="mini-item"><b>Scope</b><span>Accounts, Export, HR, Inventory and Production workflows for SMEs.</span></div>
+        <div class="mini-item"><b>Systems</b><span>ERP screens, Excel, Gmail, PDF invoices, attendance data, local files and databases.</span></div>
+        <div class="mini-item"><b>Control</b><span>Rules, work records, approvals, audit trails and exception handling.</span></div>
+      </div>
+    </aside>
+  </div>
+</header>
+<main id="main">
+  <section id="positioning">
+    <div class="container section-head">
+      <div><p class="eyebrow">Positioning</p><h2>SME automation, not only accounting.</h2></div>
+      <p>I combine finance operations, ERP implementation and agentic automation to build practical digital workers for businesses that still depend on manual posting, Excel checking, WhatsApp follow-ups, email documents and unstable ERP workflows.</p>
+    </div>
+    <div class="container two-col">
+      <div class="card"><h3>Business-first automation</h3><p>I start from the business process: who approves, what record is trusted, which fields must be posted, what exception must stop the flow, and what evidence is needed for audit.</p><div class="tags"><span>SME Operations</span><span>ERP Process</span><span>Internal Controls</span></div></div>
+      <div class="card"><h3>AI workers with boundaries</h3><p>Workers are not random chatbots. Each worker has a job, input files, tools, allowed actions, validation rules, logs and a clear handoff path to Hermes or the human principal.</p><div class="tags"><span>Worker Design</span><span>HITL</span><span>Audit Trail</span></div></div>
+    </div>
+  </section>
+  <section id="hermes">
+    <div class="container section-head">
+      <div><p class="eyebrow">Hermes architecture</p><h2>A clickable operating diagram from principal to completed business work.</h2></div>
+      <p>This is the clean execution map of Hermes inside an AI-native SME company. Click any box to see what it does, what it controls, and how it connects to the next step.</p>
+    </div>
+
+    <div class="container diagram-wrap interactive-architecture">
+      <div class="diagram-title"><h3>Hermes AI-native operating company architecture</h3><span>Interactive · Click any node</span></div>
+      <div class="diagram-help">Click on any box to view its responsibilities, rules and outputs.</div>
+
+      <div class="arch-layout">
+        <div class="arch-map" aria-label="Clickable Hermes architecture diagram from principal to execution">
+          <div class="arch-row">
+            <button class="arch-node node-principal active" type="button" data-node="principal">
+              <span class="node-top"><span class="icon">👤</span><span><strong>Principal</strong><span>Muhammad Abubakar · Vision · Strategy · Approvals</span></span></span>
+            </button>
+          </div>
+          <div class="arch-down" aria-hidden="true"></div>
+
+          <div class="arch-row">
+            <button class="arch-node node-hermes" type="button" data-node="hermes">
+              <span class="node-top"><span class="icon">🪽</span><span><strong>Hermes</strong><span>AI executive digital manager · Plans · Delegates · Supervises · Improves</span></span></span>
+            </button>
+          </div>
+          <div class="arch-down" aria-hidden="true"></div>
+
+          <div class="arch-row split">
+            <button class="arch-node node-core governance" type="button" data-node="governance">
+              <span class="node-top"><span class="icon">🛡️</span><span><strong>Governance Layer</strong><span>Policies · Controls · Approvals · Risk limits</span></span></span>
+            </button>
+            <button class="arch-node node-core memory" type="button" data-node="memory">
+              <span class="node-top"><span class="icon">🧠</span><span><strong>Memory & Rules</strong><span>SOPs · Context · Masters · Learning</span></span></span>
+            </button>
+            <button class="arch-node node-core record" type="button" data-node="record">
+              <span class="node-top"><span class="icon">📋</span><span><strong>Work of Record</strong><span>Logs · Actions · Documents · Decisions</span></span></span>
+            </button>
+          </div>
+
+          <p class="arch-connector-label">Hermes calls the right department workers</p>
+          <div class="arch-row modules">
+            <button class="arch-node node-module accounts" type="button" data-node="accounts">
+              <span class="node-top"><span class="icon">🏢</span><span><strong>Accounts</strong><span>AI workers</span></span></span>
+              <ul><li>6-stage payables</li><li>Invoice posting</li><li>Vendor reconciliation</li><li>Bank/JV support</li></ul>
+            </button>
+            <button class="arch-node node-module export" type="button" data-node="export">
+              <span class="node-top"><span class="icon">🌐</span><span><strong>Export</strong><span>AI workers</span></span></span>
+              <ul><li>Advance payment</li><li>PI/CI posting</li><li>Documents</li><li>Utilization tracking</li></ul>
+            </button>
+            <button class="arch-node node-module hr" type="button" data-node="hr">
+              <span class="node-top"><span class="icon">👥</span><span><strong>HR</strong><span>AI workers</span></span></span>
+              <ul><li>Leaves</li><li>Attendance</li><li>Overtime</li><li>Salary reconciliation</li></ul>
+            </button>
+            <button class="arch-node node-module inventory" type="button" data-node="inventory">
+              <span class="node-top"><span class="icon">📦</span><span><strong>Inventory</strong><span>AI workers</span></span></span>
+              <ul><li>PO checks</li><li>GRN verification</li><li>Stock movement</li><li>AP linkage</li></ul>
+            </button>
+            <button class="arch-node node-module production" type="button" data-node="production">
+              <span class="node-top"><span class="icon">🏭</span><span><strong>Production</strong><span>AI workers · Planned</span></span></span>
+              <ul><li>Planning</li><li>BOM / MRP</li><li>Work orders</li><li>Finished goods</li></ul>
+            </button>
+          </div>
+
+          <p class="arch-connector-label">Workers execute through business systems and tools</p>
+          <div class="connector-strip" aria-label="Execution connectors">
+            <button type="button" data-node="erp">▦ ERP Systems</button>
+            <button type="button" data-node="excel">▤ Excel / Sheets</button>
+            <button type="button" data-node="database">◉ SQL / Databases</button>
+            <button type="button" data-node="email">✉ Email</button>
+            <button type="button" data-node="whatsapp">☘ WhatsApp / HITL</button>
+            <button type="button" data-node="documents">▣ Documents / Files</button>
+          </div>
+
+          <div class="self-loop">
+            <button type="button" data-node="improvement"><strong>Self-improvement loop</strong><span>Measure outcomes → learn from exceptions → update rules, workers and SOPs.</span></button>
+          </div>
+        </div>
+
+        <aside class="arch-detail" aria-live="polite" aria-label="Selected architecture detail">
+          <p class="detail-kicker" id="detailKicker">Step 01</p>
+          <h3 id="detailTitle">Principal</h3>
+          <p id="detailText">The principal sets the business direction, approves sensitive actions, defines goals and decides which SME workflows Hermes should automate first.</p>
+          <ul class="detail-list" id="detailList">
+            <li>Defines company vision, priorities and business outcomes.</li>
+            <li>Approves high-risk postings, payments and sensitive changes.</li>
+            <li>Reviews exception reports and performance results.</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="arch-outcomes">
+        <div class="arch-outcome"><b>Fully automated work</b><span>AI workers execute repeatable SME operations end-to-end.</span></div>
+        <div class="arch-outcome"><b>Governed execution</b><span>Rules, controls and approvals stay active at every step.</span></div>
+        <div class="arch-outcome"><b>Work of record</b><span>Every action is logged, traceable, auditable and reviewable.</span></div>
+        <div class="arch-outcome"><b>ERP + non-ERP ready</b><span>Works across ERP screens, Excel, email, documents, SQL and APIs.</span></div>
+      </div>
+    </div>
+  </section>
+  <section id="modules">
+    <div class="container section-head">
+      <div><p class="eyebrow">Operating modules</p><h2>Department-level workers for SME execution.</h2></div>
+      <p>The portfolio is organized like a real company, not a list of experiments. Each module contains workers, rules, data sources, validations and ERP or non-ERP outputs.</p>
+    </div>
+    <div class="container module-grid">
+      <article class="module"><small>Module 01</small><h3>Accounts</h3><p>Automates payable operations and finance posting with controls around GRNs, supplier bills, invoices and vouchers.</p><ul><li>Payable automation system with six-stage payable workflow.</li><li>Auto invoice posting into ERP after extraction and validation.</li><li>Supplier reconciliation, payable status and exception reports.</li><li>Inventory-linked checks using POs, GRNs and received quantities.</li></ul><div class="tags"><span>Payables</span><span>Invoice Posting</span><span>GRN Matching</span><span>Reconciliation</span></div></article>
+      <article class="module"><small>Module 02</small><h3>Export</h3><p>Handles export sales and advance payment workflows from document collection to ERP posting and utilization tracking.</p><ul><li>Complete advance payment system from submitting documents to advance utilization.</li><li>Proforma invoice posting and commercial invoice posting for export sales.</li><li>Email and document extraction into structured records.</li><li>Payment reference tracking, customer-wise status and balance visibility.</li></ul><div class="tags"><span>Advance Payment</span><span>Proforma</span><span>Commercial Invoice</span><span>Export Sales</span></div></article>
+      <article class="module"><small>Module 03</small><h3>HR</h3><p>Automates attendance, leave and salary support tasks with clear approval and exception handling.</p><ul><li>Leave posting and leave status updates.</li><li>Attendance checking, missing punches and late/early detection.</li><li>Overtime checks and salary reconciliation support.</li><li>ERP or Excel-based updates depending on the business environment.</li></ul><div class="tags"><span>Attendance</span><span>Leaves</span><span>Overtime</span><span>Salary Reconciliation</span></div></article>
+      <article class="module"><small>Module 04</small><h3>Inventory</h3><p>Connects purchasing, stores and finished stock data with payable and production decisions.</p><ul><li>PO and GRN checks before supplier bill processing.</li><li>Finished stock visibility for management and export planning.</li><li>Inventory movement validation between ERP records and Excel files.</li><li>Exception reporting for missing quantities, rates or documents.</li></ul><div class="tags"><span>PO</span><span>GRN</span><span>Finished Stock</span><span>ERP Controls</span></div></article>
+      <article class="module featured-module"><small>Module 05 · Planned build</small><h3>Production</h3><p>Extends Hermes into manufacturing execution by connecting production planning, material requirements, technical sheets, BOM logic and finished goods movement.</p><ul><li>Production planning and production order management.</li><li>Material Requirement Planning based on orders, stock and purchasing status.</li><li>BOM and technical-sheet processing for article-wise production requirements.</li><li>Work order execution, shop-floor monitoring and finished goods transfer.</li><li>Production costing, analytics and KPI dashboards for management visibility.</li></ul><div class="tags"><span>Production Planning</span><span>MRP</span><span>BOM</span><span>Work Orders</span><span>Costing</span><span>KPI Dashboard</span></div></article>
+    </div>
+  </section>
+  <section id="systems">
+    <div class="container section-head">
+      <div><p class="eyebrow">Built systems</p><h2>Real workflows already converted into automation systems.</h2></div>
+      <p>These are the practical systems behind the profile. The first project explains the larger AI-native SME company vision, and the remaining projects show practical department-level workflows.</p>
+    </div>
+    <div class="container">
+      <div class="case"><div><span class="case-kicker">Primary vision project</span><h3>Hermes AI-native SME company model</h3></div><div><p>A small interactive app that explains the full vision: an SME owner sets goals, Hermes acts as the AI executive manager, department workers execute repeatable work, and governance keeps approvals, logs and safety controls in place.</p><div class="tags"><span>AI-native SME</span><span>Hermes</span><span>Department workers</span><span>Governance</span></div><p><a href="../Lecture_4_Open_Ended_App_or_Game/sme-ai-native-company-model/index.html">Open vision app</a></p></div></div>
+      <div class="case"><div><span class="case-kicker">Second practical project</span><h3>Mineral Transport Management System</h3></div><div><p>A working single-file business app for drivers, vehicles, price lists, invoices, vouchers and reports. This shows the same SME automation thinking applied to a real operational workflow.</p><div class="tags"><span>Transport operations</span><span>Invoices</span><span>Reports</span><span>localStorage</span></div><p><a href="../Lecture_4_Open_Ended_App_or_Game/mineral-transport-system/index.html">Open transport app</a></p></div></div>
+      <div class="case"><div><span class="case-kicker">Accounts system</span><h3>Payable automation system</h3></div><div><p>Automates the supplier payable flow by connecting invoices, GRNs, rates, categories, ERP posting and reconciliation logic. The system is structured in stages so each step can be validated before the next one runs.</p><div class="tags"><span>Six-stage payable flow</span><span>Supplier reconciliation</span><span>Voucher control</span></div></div></div>
+      <div class="case"><div><span class="case-kicker">Export system</span><h3>Advance payment system</h3></div><div><p>Supports export advance payments from document submission to utilization. The flow captures customer, payment reference, proforma and commercial invoice data, then prepares structured outputs for ERP and management reporting.</p><div class="tags"><span>Document flow</span><span>Proforma posting</span><span>Commercial posting</span><span>Utilization tracking</span></div></div></div>
+      <div class="case"><div><span class="case-kicker">ERP execution</span><h3>Auto posting to ERP</h3></div><div><p>Uses automation workers to operate ERP screens and supporting files, reducing repetitive posting work while keeping validation, logs and human approval for sensitive entries.</p><div class="tags"><span>ERP screen automation</span><span>Excel to ERP</span><span>Human approval</span></div></div></div>
+      <div class="case"><div><span class="case-kicker">HR operations</span><h3>Leaves, attendance and salary support</h3></div><div><p>Automates leave posting, attendance checking, overtime review and salary reconciliation support, making HR operations more consistent and easier to audit.</p><div class="tags"><span>Leave posting</span><span>Attendance checks</span><span>Overtime</span><span>Salary reconciliation</span></div></div></div>
+      <div class="case"><div><span class="case-kicker">Production module · planned</span><h3>Production planning and shop-floor automation</h3></div><div><p>The next module will focus on production planning, technical sheets, BOM processing, material requirements, work orders, finished goods transfers, production costing and KPI visibility for manufacturing SMEs.</p><div class="tags"><span>Production planning</span><span>BOM</span><span>MRP</span><span>Finished goods</span><span>Costing</span></div></div></div>
+    </div>
+  </section>
+  <section id="proof">
+    <div class="container section-head">
+      <div><p class="eyebrow">Credibility</p><h2>Domain depth plus builder execution.</h2></div>
+      <p>The strength of this profile is the combination: accounting controls, ERP reality, manufacturing workflow knowledge and the ability to build automation workers that act inside actual tools.</p>
+    </div>
+    <div class="container proof-grid">
+      <div class="proof"><b>Finance and ERP background</b><p>9+ years across accounts, reporting, reconciliations, tax compliance, ERP implementation and manufacturing operations.</p></div>
+      <div class="proof"><b>Automation stack</b><p>Python, Playwright, Power Automate Desktop, n8n, SQL, Power Query, Excel automation, OCR workflows and agentic coding tools.</p></div>
+      <div class="proof"><b>Governed execution</b><p>Focus on rules, approvals, logs, work records, exception handling and safe posting rather than uncontrolled automation.</p></div>
+    </div>
+  </section>
+</main>
+<section id="contact" class="contact">
+  <div class="container section-head">
+    <div><p class="eyebrow">Contact</p><h2>Let’s build SME automation that actually works.</h2></div>
+    <p>Open to ERP automation projects, SME AI-worker systems, remote roles, consulting, collaboration and implementation partnerships.</p>
+  </div>
+  <div class="container contact-grid">
+    <a class="contact-card" href="mailto:abu826719@gmail.com"><small>Email</small><b>abu826719@gmail.com</b></a>
+    <a class="contact-card" href="https://wa.me/923117403465"><small>WhatsApp / Call</small><b>+92 311 7403465</b></a>
+    <a class="contact-card" href="https://www.linkedin.com/in/m-abubakar-ar/"><small>LinkedIn</small><b>linkedin.com/in/m-abubakar-ar</b></a>
+    <a class="contact-card" href="https://github.com/abu826719"><small>GitHub</small><b>github.com/abu826719</b></a>
+  </div>
+</section>
+<footer>
+  <div class="container">© 2026 Muhammad Abubakar · Hermes AI-native SME automation portfolio · Sialkot, Pakistan</div>
+</footer>
+
+<script>
+  (function(){
+    const details = {
+      principal:{kicker:"Step 01",title:"Principal",text:"The principal sets company direction and defines which business outcomes Hermes must deliver. This keeps the AI-native company aligned with real management priorities instead of random automation experiments.",items:["Defines vision, strategy, goals and approval boundaries.","Chooses the next workflows to automate across SME departments.","Reviews exceptions, dashboards and improvement recommendations."]},
+      hermes:{kicker:"Step 02",title:"Hermes · AI Executive Digital Manager",text:"Hermes is the named operating brain. It receives intent, breaks work into executable jobs, calls the right worker, supervises execution, applies rules, requests approval and confirms completion.",items:["Plans and delegates work to Accounts, Export, HR, Inventory and Production workers.","Can call an existing worker or define/hire a new worker when a repeatable process gap appears.","Monitors progress, validates output and escalates exceptions to the principal."]},
+      governance:{kicker:"Control layer",title:"Governance Layer",text:"Governance prevents uncontrolled automation. It defines what workers can do, what needs approval, when to stop and what must be logged before any ERP or business action is finalized.",items:["Approval gates for payments, postings and sensitive HR or finance actions.","Risk limits, exception paths, audit rules and compliance checks.","Human-in-the-loop controls where business judgment is required."]},
+      memory:{kicker:"Knowledge layer",title:"Memory & Rules",text:"This layer stores the business context Hermes and workers need: SOPs, master files, ERP rules, vendor/customer patterns, payroll rules, export logic and lessons learned from previous work.",items:["SOPs, policies, master data, examples and process history.","Reusable rules for payables, export, HR, inventory and production.","Learning layer for improving future runs after exceptions."]},
+      record:{kicker:"Audit layer",title:"Work of Record",text:"The work of record is the company logbook. Every worker action, file, decision, validation, approval and ERP update should be traceable so the system remains trusted.",items:["Immutable logs of actions, documents, decisions and outputs.","Evidence for audits, reviews and management reporting.","Clear visibility of what was done, by which worker and under which rule."]},
+      accounts:{kicker:"Module 01",title:"Accounts Workers",text:"Accounts workers automate payables and finance operations with controls around invoices, GRNs, supplier bills, vouchers, reconciliation and ERP posting.",items:["Six-stage payable automation workflow.","Auto invoice extraction and posting into ERP after validation.","Vendor reconciliation, bank reconciliation, JV support and payable reports.","Inventory-linked checks using POs, GRNs and received quantities."]},
+      export:{kicker:"Module 02",title:"Export Workers",text:"Export workers handle the advance payment lifecycle and export sales posting from document submission to utilization tracking and management visibility.",items:["Advance payment system from documents to utilization.","Proforma invoice and commercial invoice posting for export sales.","Email/document extraction into structured ERP-ready records.","Customer-wise payment reference and balance tracking."]},
+      hr:{kicker:"Module 03",title:"HR Workers",text:"HR workers automate attendance, leaves, overtime and salary reconciliation support while preserving approval and exception handling.",items:["Leave posting and status updates.","Attendance checking, missing punches, late/early detection and overtime review.","Salary reconciliation support across ERP and Excel data.","Exception reporting for HR review before final action."]},
+      inventory:{kicker:"Module 04",title:"Inventory Workers",text:"Inventory workers connect purchasing, stores, stock movements and finished goods with accounts payable, production and management reporting.",items:["PO and GRN verification before supplier bill processing.","Finished stock visibility for export and production decisions.","Inventory movement validation between ERP and supporting files.","Exception reports for missing quantities, rates or documents."]},
+      production:{kicker:"Module 05",title:"Production Workers · Planned Build",text:"Production extends Hermes into manufacturing execution by connecting planning, technical sheets, BOM logic, material requirements, work orders, shop-floor status and finished goods movement.",items:["Production planning and production order management.","BOM and technical-sheet processing for article-wise requirements.","MRP based on orders, stock and purchasing status.","Work orders, shop-floor monitoring, production costing and KPI dashboards."]},
+      erp:{kicker:"Execution connector",title:"ERP Systems",text:"Workers perform or prepare ERP actions such as posting invoices, vouchers, proformas, commercial invoices, leaves, attendance updates, GRNs and reconciliation entries.",items:["ERP screen execution with validation before posting.","Works with both web ERP and desktop ERP environments.","Keeps approvals and logs around sensitive entries."]},
+      excel:{kicker:"Execution connector",title:"Excel / Google Sheets",text:"Excel and Sheets act as staging, checking and reporting layers where data can be cleaned, compared, validated and prepared for ERP posting.",items:["Power Query, rate files, masters and reconciliation sheets.","Structured outputs for ERP posting and dashboards.","Useful when SMEs do not have a complete ERP system."]},
+      database:{kicker:"Execution connector",title:"SQL / Databases",text:"Databases provide memory, logs, job history, structured records and reporting data for Hermes and the worker ecosystem.",items:["SQLite/SQL memory and job records.","Reusable structured data for recurring workflows.","Traceable system history for audit and improvement."]},
+      email:{kicker:"Execution connector",title:"Email",text:"Email is used for document intake, vendor/customer communication, export files, approvals, exception alerts and automated reporting.",items:["Extracts invoices, export documents and supporting files.","Prepares approval requests and status summaries.","Connects business communication with execution records."]},
+      whatsapp:{kicker:"Execution connector",title:"WhatsApp / Human-in-the-loop",text:"WhatsApp can act as the practical command and approval layer for SME owners and managers, especially where teams already operate through mobile communication.",items:["Receives instructions and sends status updates.","Requests approvals for sensitive actions.","Escalates exceptions to the right human quickly."]},
+      documents:{kicker:"Execution connector",title:"Documents / Files",text:"Documents are converted into structured data for workflows such as invoice posting, export advance payment, commercial invoices, attendance reports and production sheets.",items:["PDF/image extraction and structured validation.","Document evidence linked with work records.","Supports ERP and non-ERP workflows."]},
+      improvement:{kicker:"Feedback loop",title:"Self-improvement Loop",text:"Hermes improves by measuring outcomes, reviewing failed runs, learning from exceptions and updating rules, SOPs and worker definitions so the company gets better over time.",items:["Analyze errors, delays and human corrections.","Update worker instructions, validations and process rules.","Create or improve workers for repeatable gaps."]}
+    };
+    const buttons = document.querySelectorAll('[data-node]');
+    const kicker = document.getElementById('detailKicker');
+    const title = document.getElementById('detailTitle');
+    const text = document.getElementById('detailText');
+    const list = document.getElementById('detailList');
+    if(!buttons.length || !kicker || !title || !text || !list) return;
+    function selectNode(key){
+      const d = details[key] || details.principal;
+      kicker.textContent = d.kicker;
+      title.textContent = d.title;
+      text.textContent = d.text;
+      list.innerHTML = d.items.map(item => '<li>'+item+'</li>').join('');
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.node === key));
+    }
+    buttons.forEach(btn => btn.addEventListener('click', () => selectNode(btn.dataset.node)));
+  })();
+</script>
+
+</body>
+</html>
